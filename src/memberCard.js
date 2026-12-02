@@ -54,6 +54,9 @@ const BACK_ICONS = {
   lock: line('<path d="M12 2 4 5v7c0 5 3.500 8.500 8 10 4.500-1.500 8-5 8-10V5z"/><rect x="8.500" y="11" width="7" height="5.500" rx="1"/><path d="M10 11V9a2 2 0 0 1 4 0v2"/>'),
 };
 
+// Mains jointes bicolores : repris tel quel du modele (pas currentColor, deux teintes fixes).
+const HANDSHAKE = `<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1463c9" d="M4 30 20 19l13 9-9 11c3.500 3 7.800 1.800 10-1.500l6-8 9 8-7 8-4.500-2-4 4.500-4.500-2-4.500 2-11-11-4-2Z"/><path fill="#1aa34a" d="M60 30 44 19l-13 9 9 11c-3.500 3-7.800 1.800-10-1.500l-6-8-9 8 7 8 4.500-2 4 4.500 4.500-2 4.500 2 11-11 4-2Z"/></svg>`;
+
 const longDate = value => value ? new Date(`${value}T00:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
 // Les jours restants sont figes au moment de l'impression : la date de calcul est donc indiquee.
@@ -199,14 +202,14 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .state{display:inline-flex;align-items:center;justify-content:center;width:2.200mm;height:2.200mm;border-radius:.4mm;background:${valid ? '#178a35' : '#b3362f'};color:#fff;font-style:normal;font-size:4.500pt}
 .feature{left:2.800mm;width:21mm;display:flex;align-items:center;gap:1.200mm;color:#0b3a9e;font-size:5.200pt;font-weight:900;line-height:1.2;padding-bottom:1.500mm}
 .feature svg{flex:none;width:6.500mm;height:6.500mm}.feature em{font-style:normal;color:#178a35}
-.feature.one{top:23mm}.feature.two{top:33.200mm}
+.feature.one{top:23mm}.feature.two{top:33.200mm}.feature.three{left:64.700mm;width:18.800mm;top:18.300mm;padding-bottom:0;font-size:4.700pt;gap:1mm}.feature.three svg{width:5mm;height:5mm}
 .flourish{height:1.100mm;z-index:2}.f-one{left:3.500mm;top:31.200mm;width:20mm}.f-two{left:3.500mm;top:40.200mm;width:20mm}.f-motto{left:65mm;top:19.100mm;width:18.200mm}
 .b-drop{left:69.200mm;top:1.300mm;width:9.600mm;height:10.800mm;z-index:2}
 .motto{left:64.700mm;width:18.800mm;top:12.600mm;text-align:center;color:#0b3a9e;font-size:5.200pt;font-weight:900;line-height:1.25;z-index:2}
 /* Cachet et signature a la place des mentions retirees */
-.stamp{left:66.900mm;top:20.700mm;width:13.600mm;height:13.600mm;object-fit:contain;z-index:3}
-.signature{left:64.800mm;top:33.900mm;width:18mm;height:7.900mm;object-fit:contain;z-index:4;filter:brightness(.6) saturate(1.9) drop-shadow(0 0 .06mm #23358f)}
-.signer{left:64.400mm;width:18.800mm;top:42.200mm;text-align:center;line-height:1.2;white-space:nowrap;z-index:5}.signer b{display:block;font-size:5.300pt;color:#10151d}.signer span{display:block;font-size:4.300pt;font-weight:700;color:#0b3a9e}
+.stamp{left:68.100mm;top:24.300mm;width:10.500mm;height:10.500mm;object-fit:contain;z-index:3}
+.signature{left:64.800mm;top:33.800mm;width:18mm;height:6.500mm;object-fit:contain;z-index:4;filter:brightness(.6) saturate(1.9) drop-shadow(0 0 .06mm #23358f)}
+.signer{left:64.400mm;width:18.800mm;top:41mm;text-align:center;line-height:1.2;white-space:nowrap;z-index:5}.signer b{display:block;font-size:5.300pt;color:#10151d}.signer span{display:block;font-size:4.300pt;font-weight:700;color:#0b3a9e}
 .swoosh{left:0;top:41mm;width:24mm;height:7mm}
 .b-foot{left:0;right:0;bottom:0;height:6.800mm;box-sizing:border-box;padding-bottom:1.150mm;background:linear-gradient(90deg,#082878,#0b3c9c,#082878);border-top:.35mm solid #35a8ee;display:flex;align-items:center;justify-content:center;gap:2mm;color:#fff;font-size:4.700pt;white-space:nowrap;z-index:2}
 .b-foot .b-text{text-align:center;line-height:1.15;font-size:4.400pt}.b-text strong{display:block;margin-top:.25mm;font-size:5pt;color:#fff}
@@ -239,6 +242,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="feature two">${BACK_ICONS.team}<div>Engagé pour<br>une eau de qualité</div></div>
     ${BIG_DROP}${FLOURISH('f-one')}${FLOURISH('f-two')}${FLOURISH('f-motto')}
     <div class="motto">Eau potable -<br>Bien-être - Solidarité</div>
+    <div class="feature three">${HANDSHAKE}<div>Solidarité et<br>transparence</div></div>
     ${mark(assets.stamp, 'stamp', 'Cachet de l’APEC-LIT')}${mark(assets.signature, 'signature', `Signature de ${SIGNER.name}`)}
     ${mark(assets.signature, 'signature', '') ? `<div class="signer"><b>${SIGNER.name}</b><span>${SIGNER.title}</span></div>` : ''}
     <div class="b-foot">${BACK_ICONS.lock}<span class="b-text">Cette carte est strictement personnelle. Toute reproduction est interdite.<strong>${ASSOCIATION.website} &nbsp;•&nbsp; ${ASSOCIATION.email} &nbsp;•&nbsp; ${ASSOCIATION.phone}</strong></span>${BACK_ICONS.lock}</div>
