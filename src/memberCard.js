@@ -204,14 +204,14 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .state{display:inline-flex;align-items:center;justify-content:center;width:2.200mm;height:2.200mm;border-radius:.4mm;background:${valid ? '#178a35' : '#b3362f'};color:#fff;font-style:normal;font-size:4.500pt}
 .feature{left:2.800mm;width:21mm;display:flex;align-items:center;gap:1.200mm;color:#0b3a9e;font-size:5.200pt;font-weight:900;line-height:1.2;padding-bottom:1.500mm}
 .feature svg{flex:none;width:6.500mm;height:6.500mm}.feature em{font-style:normal;color:#178a35}
-.feature.one{top:23mm}.feature.two{top:33.200mm}.feature.three{left:64.700mm;width:18.800mm;top:18.300mm;padding-bottom:0;font-size:4.700pt;gap:1mm}.feature.three svg{width:5mm;height:5mm}
+.feature.one{top:23mm}.feature.two{top:33.200mm}.feature.three{left:64.700mm;width:18.800mm;top:20mm;padding-bottom:0;font-size:4.500pt;gap:1mm}.feature.three svg{width:4.500mm;height:4.500mm}
 .flourish{height:1.100mm;z-index:2}.f-one{left:3.500mm;top:31.200mm;width:20mm}.f-two{left:3.500mm;top:40.200mm;width:20mm}.f-motto{left:65mm;top:19.100mm;width:18.200mm}
 .b-drop{left:69.200mm;top:1.300mm;width:9.600mm;height:10.800mm;z-index:2}
 .motto{left:64.700mm;width:18.800mm;top:12.600mm;text-align:center;color:#0b3a9e;font-size:5.200pt;font-weight:900;line-height:1.25;z-index:2}
 /* Cachet et signature a la place des mentions retirees */
-.stamp{left:68.100mm;top:24.300mm;width:10.500mm;height:10.500mm;object-fit:contain;z-index:3}
-.signature{left:64.800mm;top:33.800mm;width:18mm;height:6.500mm;object-fit:contain;z-index:4;filter:brightness(.6) saturate(1.9) drop-shadow(0 0 .06mm #23358f)}
-.signer{left:64.400mm;width:18.800mm;top:41mm;text-align:center;line-height:1.2;white-space:nowrap;z-index:5}.signer b{display:block;font-size:5.300pt;color:#10151d}.signer span{display:block;font-size:4.300pt;font-weight:700;color:#0b3a9e}
+.stamp{left:68.400mm;top:26mm;width:9.800mm;height:9.800mm;object-fit:contain;z-index:3}
+.signature{left:65mm;top:36.600mm;width:17.500mm;height:6mm;object-fit:contain;z-index:4;filter:brightness(.6) saturate(1.9) drop-shadow(0 0 .06mm #23358f)}
+.signer{left:64.400mm;width:18.800mm;top:43.200mm;text-align:center;line-height:1.15;white-space:nowrap;z-index:5}.signer b{display:block;font-size:5pt;color:#10151d}.signer span{display:block;font-size:4.100pt;font-weight:700;color:#0b3a9e}
 .swoosh{left:0;top:41mm;width:24mm;height:7mm}
 .b-foot{left:0;right:0;bottom:0;height:6.800mm;box-sizing:border-box;padding-bottom:1.150mm;background:linear-gradient(90deg,#082878,#0b3c9c,#082878);border-top:.35mm solid #35a8ee;display:flex;align-items:center;justify-content:center;gap:2mm;color:#fff;font-size:4.700pt;white-space:nowrap;z-index:2}
 .b-foot .b-text{text-align:center;line-height:1.15;font-size:4.400pt}.b-text strong{display:block;margin-top:.25mm;font-size:5pt;color:#fff}
