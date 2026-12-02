@@ -108,13 +108,15 @@ import { ASSOCIATION } from './association.js';
 // Signataire des cartes : a mettre a jour avec la signature si le president change.
 const SIGNER = { name: 'Jonas M. AGBOTON', title: 'Président de l’APEC-LIT' };
 
-export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets = {}) {
+export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets = {}, splashUrl = '') {
   const valid = member.active && (!member.expires_on || member.expires_on >= new Date().toLocaleDateString('sv-SE', { timeZone: 'Africa/Porto-Novo' }));
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Africa/Porto-Novo' });
   const expired = Boolean(member.expires_on) && member.expires_on < today;
   const initials = `${member.first_name?.[0] || ''}${member.last_name?.[0] || ''}`;
   const fullName = `${member.first_name} ${String(member.last_name || '').toLocaleUpperCase('fr-FR')}`;
   const role = member.role || 'Membre de l’APEC-LIT';
+  // Vraie photo d'eclaboussure si fournie (URL propre, sans donnees sensibles) ; sinon le dessin vectoriel.
+  const splash = splashUrl ? `<img class="splash" src="${escapeHtml(splashUrl)}" alt="">` : SPLASH;
   const portrait = photoUrl
     ? `<img class="portrait" src="${photoUrl}" alt="Portrait de ${escapeHtml(fullName)}">`
     : `<div class="portrait initials">${escapeHtml(initials)}</div>`;
@@ -158,7 +160,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 /* La carte est dessinee en millimetres, puis agrandie a l'ecran. */
 .card{position:relative;width:85.6mm;height:54mm;overflow:hidden;background:#fff;border-radius:3mm;box-shadow:0 2mm 5mm #173c6025;zoom:2}
 .card>*{position:absolute}
-.splash{right:0;top:7mm;width:32mm;height:40mm}
+.splash{left:0;top:6.500mm;width:85.600mm;height:36.500mm;object-fit:contain;opacity:.92;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.08) 39%,rgba(0,0,0,.36) 51%,rgba(0,0,0,.78) 63%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.08) 39%,rgba(0,0,0,.36) 51%,rgba(0,0,0,.78) 63%,#000 72%)}
 .drop{left:64.500mm;top:5.500mm;width:5mm;height:7.500mm}
 .logo{left:2mm;top:1.2mm;width:20mm;height:16.500mm;object-fit:contain}
 .title{left:23mm;width:40mm;top:1mm;text-align:center;line-height:1;color:#0b3a9e}
@@ -220,7 +222,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 <header class="toolbar"><span>Carte APEC-LIT · recto et verso · format bancaire${valid ? '' : ' · Adhésion non active'}${missingMarks ? ' · ⚠ Cachet ou signature manquant' : ''}</span><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></header>
 <main class="cards">
   <article class="card front">
-    ${SPLASH}${DROP}
+    ${splash}${DROP}
     <img class="logo" src="${logoUrl}" alt="Logo APEC-LIT">
     <div class="title"><b>APEC-<em>LIT</em></b><strong>Association des promoteurs<br>d’eau conditionnée « Pure Water »<br>du Littoral</strong><span>CARTE DE MEMBRE OFFICIELLE</span></div>
     <div class="status"><i>${valid ? '✓' : '✕'}</i>${valid ? 'ACTIF' : 'NON ACTIF'}</div>
