@@ -189,7 +189,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 /* Le logo central reste petit pour ne pas gener la lecture du code. */
 .qr .qr-logo{inset:auto;left:40.500%;top:40.500%;width:19%;height:19%;object-fit:contain;background:#fff;border-radius:50%;image-rendering:auto}
 .waves{left:0;bottom:0;width:100%;height:12mm}
-.number{right:1.800mm;bottom:5.500mm;max-width:30mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.9mm 2.500mm;border:.3mm solid #7fd694;border-radius:3mm;background:#178a35;color:#fff;font-weight:900}
+.number{right:1.800mm;bottom:5.500mm;max-width:26mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.600mm 1.900mm;border:.3mm solid #7fd694;border-radius:2.600mm;background:#178a35;color:#fff;font-weight:900}
 /* Verso : informations personnelles */
 .back>.b-logo,.back>.b-assoc,.back>.b-name,.back>.table,.back>.feature{z-index:2}
 .decor{left:0;top:0;width:100%;height:100%}
@@ -239,7 +239,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="rows">${rows}</div>
     <div class="qr"><img src="${qrUrl}" alt="QR code de vérification de l’adhésion"><img class="qr-logo" src="${logoUrl}" alt=""></div>
     ${WAVES}
-    <div class="number" style="font-size:${fitSize(member.membership_number, 7.5, 15)}">${escapeHtml(member.membership_number)}</div>
+    <div class="number" style="font-size:${fitSize(member.membership_number, 6.200, 15)}">${escapeHtml(member.membership_number)}</div>
   </article>
   <article class="card back">
     ${BACK_DECOR}
