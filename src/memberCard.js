@@ -194,7 +194,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .back>.b-logo,.back>.b-assoc,.back>.b-name,.back>.table,.back>.feature{z-index:2}
 .decor{left:0;top:0;width:100%;height:100%}
 .frame{inset:0;border:.9mm solid #0a3a9e;border-radius:3mm;box-shadow:inset 0 0 0 .3mm #fff,inset 0 0 0 .55mm #35a8ee;z-index:6;pointer-events:none}
-.b-logo{left:3.700mm;top:2.300mm;width:18.600mm;height:18.600mm;object-fit:contain;padding:.35mm;border:.3mm solid #1b8fe0;border-radius:50%;background:#fff;box-shadow:0 0 0 .35mm #fff,0 0 0 .55mm #9bd8f8}
+.b-logo{left:3.700mm;top:2.300mm;width:18.600mm;height:18.600mm;object-fit:contain}
 .b-assoc{left:23mm;width:41mm;top:1.600mm;text-align:center;font-size:4.300pt;font-weight:900;line-height:1.18;color:#0b3a9e;text-transform:uppercase;white-space:nowrap;overflow:visible}
 .b-name{left:24mm;width:41mm;top:5.500mm;text-align:center;font-size:20pt;font-weight:900;line-height:1;color:#0b3a9e;white-space:nowrap}.b-name em{font-style:normal;color:#178a35}
 .table{left:24.700mm;top:12.500mm;width:39.600mm}
