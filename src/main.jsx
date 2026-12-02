@@ -194,7 +194,7 @@ function Admin({ theme, toggleTheme }) {
       const assets = await request('/api/card-assets').catch(() => ({}));
       const popup = window.open('', '_blank', 'width=900,height=620');
       if (!popup) { URL.revokeObjectURL(qr); if (photo) URL.revokeObjectURL(photo); throw new Error('Autorisez les fenêtres contextuelles pour imprimer la carte.'); }
-      popup.document.write(buildCardDocument(member, qr, photo, `${window.location.origin}/logo-apec.png`, assets, `${window.location.origin}/card-splash.png`));
+      popup.document.write(buildCardDocument(member, qr, photo, `${window.location.origin}/logo-apec.png`, assets, `${window.location.origin}/card-splash.png`, `${window.location.origin}/card-back-right.png`));
       popup.document.close();
       setTimeout(() => { URL.revokeObjectURL(qr); if (photo) URL.revokeObjectURL(photo); }, 60000);
     } catch (e) { setNotice(e.message); }
