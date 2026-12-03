@@ -209,8 +209,8 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .state{display:inline-flex;align-items:center;justify-content:center;width:2.200mm;height:2.200mm;border-radius:.4mm;background:${valid ? '#178a35' : '#b3362f'};color:#fff;font-style:normal;font-size:4.500pt}
 .feature{left:2.800mm;width:21mm;display:flex;align-items:center;gap:1.200mm;color:#0b3a9e;font-size:5.200pt;font-weight:900;line-height:1.2;padding-bottom:1.500mm}
 .feature svg{flex:none;width:6.500mm;height:6.500mm}.feature em{font-style:normal;color:#178a35}
-.feature>div{background:#fff;border:.300mm solid #1663c7;border-radius:1.600mm;padding:.600mm .900mm}
-.feature.one{top:23mm}.feature.two{top:33.200mm}.feature.three{left:64.700mm;width:18.800mm;top:20mm;padding-bottom:0;font-size:4.300pt;gap:1mm}.feature.three svg{width:4.500mm;height:4.500mm}.feature.three>div{padding:.500mm .800mm}
+.feature.one{top:23mm}.feature.two{top:33.200mm}.feature.three{left:64.700mm;width:18.800mm;top:20mm;padding-bottom:0;font-size:4.300pt;gap:1mm}.feature.three svg{width:4.500mm;height:4.500mm}
+.feature-sep{left:3.800mm;top:30.900mm;width:18mm;height:.300mm;border-radius:.150mm;background:#1663c7}
 .flourish{height:1.100mm;z-index:2}.f-one{left:3.500mm;top:31.200mm;width:20mm}.f-two{left:3.500mm;top:40.200mm;width:20mm}.f-motto{left:65mm;top:19.100mm;width:18.200mm}
 .b-drop{left:69.200mm;top:1.300mm;width:9.600mm;height:10.800mm;z-index:2}
 .motto{left:64.700mm;width:18.800mm;top:12.600mm;text-align:center;color:#0b3a9e;font-size:5.200pt;font-weight:900;line-height:1.25;z-index:2}
@@ -252,6 +252,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="b-name">APEC-<em>LIT</em></div>
     <div class="table"><h2>INFORMATIONS PERSONNELLES</h2><div class="rows-box">${table}</div></div>
     <div class="feature one">${FEATURE_SHIELD}<div>Membre<br>officiel<br><em>APEC-LIT</em></div></div>
+    <span class="feature-sep"></span>
     <div class="feature two">${BACK_ICONS.team}<div>Engagé pour<br>une eau de qualité</div></div>
     ${rightArt}
     ${mark(assets.stamp, 'stamp', 'Cachet de l’APEC-LIT')}${mark(assets.signature, 'signature', `Signature de ${SIGNER.name}`)}
