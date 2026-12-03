@@ -67,7 +67,7 @@ const BACK_DECOR = `<svg class="decor" viewBox="0 0 856 540" preserveAspectRatio
 <linearGradient id="dGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f7a2c"/><stop offset=".5" stop-color="#2fb344"/><stop offset="1" stop-color="#12862f"/></linearGradient>
 <radialGradient id="dMist"><stop offset="0" stop-color="#9bdcfa" stop-opacity=".55"/><stop offset="1" stop-color="#9bdcfa" stop-opacity="0"/></radialGradient>
 </defs>
-<ellipse cx="30" cy="250" rx="90" ry="190" fill="url(#dMist)"/><ellipse cx="835" cy="300" rx="80" ry="200" fill="url(#dMist)"/><ellipse cx="200" cy="30" rx="110" ry="60" fill="url(#dMist)" opacity=".6"/>
+<ellipse cx="30" cy="250" rx="90" ry="190" fill="url(#dMist)"/><ellipse cx="200" cy="30" rx="110" ry="60" fill="url(#dMist)" opacity=".6"/>
 <path fill="url(#dBlue)" d="M752 0H856V480C851 420 852 340 853 250C854 140 826 56 752 0Z"/>
 <path fill="url(#dGreen)" d="M748 4C830 54 856 140 854 252C853 320 849 372 840 408C843 360 843 305 843 250C842 142 815 62 748 4Z"/>
 <path fill="none" stroke="url(#dSky)" stroke-width="3" d="M730 8C812 62 838 146 837 250C836 312 835 356 831 392"/>
@@ -167,12 +167,12 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .splash{left:0;top:6.500mm;width:85.600mm;height:36.500mm;object-fit:contain;opacity:.92;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.08) 39%,rgba(0,0,0,.36) 51%,rgba(0,0,0,.78) 63%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,transparent 28%,rgba(0,0,0,.08) 39%,rgba(0,0,0,.36) 51%,rgba(0,0,0,.78) 63%,#000 72%)}
 .drop{left:64.500mm;top:5.500mm;width:5mm;height:7.500mm}
 .logo{left:4mm;top:3.200mm;width:17.200mm;height:17.200mm;object-fit:contain}
-.title{left:23mm;width:40mm;top:1mm;text-align:center;line-height:1;color:#0b3a9e}
+.title{left:23mm;width:40mm;top:2mm;text-align:center;line-height:1;color:#0b3a9e}
 .title b{display:block;font-size:21pt;font-weight:900;white-space:nowrap}.title b em{font-style:normal;color:#178a35}
-.title strong{display:block;margin-top:.5mm;font-size:4.700pt;line-height:1.18;text-transform:uppercase;white-space:nowrap}
+.title strong{display:block;margin-top:.3mm;font-size:4.700pt;font-weight:900;line-height:1.18;text-transform:uppercase;white-space:nowrap}
 .title span{display:inline-block;margin-top:0;padding:.450mm 2.500mm;border-radius:3mm;background:#0b3fa8;color:#fff;font-size:4.800pt;font-weight:700;white-space:nowrap}
-.title u{display:block;margin:.100mm auto -.350mm;width:34mm;height:.350mm;border-radius:.200mm;background:#5b9fe0}
-.status{right:2mm;top:2mm;display:flex;align-items:center;gap:1mm;height:4.200mm;padding:0 2.200mm;border-radius:3mm;background:${valid ? '#178a35' : '#b3362f'};color:#fff;font-size:6pt;font-weight:900}
+.title u{display:block;margin:0 auto -1.200mm;width:34mm;height:.350mm;border-radius:.200mm;background:#5b9fe0}
+.status{right:2.800mm;top:2.800mm;display:flex;align-items:center;gap:1mm;height:4.200mm;padding:0 2.200mm;border-radius:3mm;background:${valid ? '#178a35' : '#b3362f'};color:#fff;font-size:6pt;font-weight:900}
 .status i{display:flex;align-items:center;justify-content:center;width:2.400mm;height:2.400mm;border-radius:.4mm;background:#fff;color:${valid ? '#178a35' : '#b3362f'};font-style:normal;font-size:5.500pt}
 .portrait{left:2.200mm;top:21.800mm;width:19.500mm;height:24.500mm;object-fit:cover;border:.5mm solid #22a447;border-radius:2.500mm;background:#e8f1f7;z-index:2}
 .initials{display:flex;align-items:center;justify-content:center;font-size:17pt;font-weight:800;color:#0b3a9e}
@@ -185,7 +185,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .row div{min-width:0;line-height:1.08}
 .row small{display:block;font-size:4.300pt;font-weight:700;color:#178a35}
 .row span{display:block;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qr{left:63.500mm;top:21.800mm;width:19mm;height:19mm;border:.4mm solid #1450b4;border-radius:1.500mm;background:#fff;overflow:hidden;z-index:2}
+.qr{left:64.500mm;top:21.800mm;width:17mm;height:17mm;border:.4mm solid #1450b4;border-radius:1.500mm;background:#fff;overflow:hidden;z-index:2}
 .qr img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 /* Le logo central reste petit pour ne pas gener la lecture du code. */
 .qr .qr-logo{inset:auto;left:40.500%;top:40.500%;width:19%;height:19%;object-fit:contain;background:#fff;border-radius:50%;image-rendering:auto}
@@ -196,7 +196,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .decor{left:0;top:0;width:100%;height:100%}
 .frame{inset:0;border:.9mm solid #0a3a9e;border-radius:3mm;box-shadow:inset 0 0 0 .3mm #fff,inset 0 0 0 .55mm #35a8ee;z-index:6;pointer-events:none}
 .b-logo{left:5.200mm;top:4.300mm;width:17.200mm;height:17.200mm;object-fit:contain}
-.b-assoc{left:23mm;width:41mm;top:1.600mm;text-align:center;font-size:4.300pt;font-weight:900;line-height:1.18;color:#0b3a9e;text-transform:uppercase;white-space:nowrap;overflow:visible}
+.b-assoc{left:23mm;width:41mm;top:2.200mm;text-align:center;font-size:4.300pt;font-weight:900;line-height:1.18;color:#0b3a9e;text-transform:uppercase;white-space:nowrap;overflow:visible}
 .b-name{left:24mm;width:41mm;top:5.500mm;text-align:center;font-size:20pt;font-weight:900;line-height:1;color:#0b3a9e;white-space:nowrap}.b-name em{font-style:normal;color:#178a35}
 .table{left:24.700mm;top:12.500mm;width:39.600mm}
 .table h2{margin:0 0 .25mm;height:2.900mm;line-height:2.900mm;text-align:center;background:linear-gradient(90deg,#0a2f8f,#0b4ab8,#0a2f8f);border-radius:1.500mm;color:#fff;font-size:5.300pt}
@@ -215,13 +215,13 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .b-drop{left:69.200mm;top:1.300mm;width:9.600mm;height:10.800mm;z-index:2}
 .motto{left:64.700mm;width:18.800mm;top:12.600mm;text-align:center;color:#0b3a9e;font-size:5.200pt;font-weight:900;line-height:1.25;z-index:2}
 /* Image fournie par le client (goutte, slogan, mains) ; proportions 314x508 d'origine. */
-.right-art{left:64.700mm;top:0;width:20.900mm;height:33.800mm;object-fit:contain;z-index:2}
+.right-art{left:64.700mm;top:0;width:20.900mm;height:35.950mm;object-fit:contain;z-index:2}
 /* Cachet et signature a la place des mentions retirees */
-.stamp{left:68.600mm;top:35.500mm;width:8.500mm;height:8.500mm;object-fit:contain;z-index:3}
-.signature{left:64.500mm;top:37mm;width:16.500mm;height:6mm;object-fit:contain;z-index:4;filter:brightness(.6) saturate(1.9) drop-shadow(0 0 .06mm #23358f)}
+.stamp{left:68.600mm;top:36.800mm;width:8.500mm;height:8.500mm;object-fit:contain;z-index:3}
+.signature{left:64.500mm;top:38.300mm;width:16.500mm;height:6mm;object-fit:contain;z-index:4;filter:brightness(.6) saturate(1.9) drop-shadow(0 0 .06mm #23358f)}
 .signer-title,.signer-name{left:64.400mm;width:18.800mm;text-align:center;white-space:nowrap;z-index:5}
-.signer-title{top:34.800mm;font-size:3.800pt;font-weight:700;color:#0b3a9e}
-.signer-name{top:43.600mm;font-size:4.600pt;font-weight:800;color:#10151d}
+.signer-title{top:36.100mm;font-size:3.800pt;font-weight:700;color:#0b3a9e}
+.signer-name{top:44.900mm;font-size:4.600pt;font-weight:800;color:#10151d}
 .swoosh{left:0;top:41mm;width:24mm;height:7mm}
 .b-foot{left:0;right:0;bottom:0;height:6.800mm;box-sizing:border-box;padding-bottom:1.150mm;background:linear-gradient(90deg,#082878,#0b3c9c,#082878);border-top:.35mm solid #35a8ee;display:flex;align-items:center;justify-content:center;gap:2mm;color:#fff;font-size:4.700pt;white-space:nowrap;z-index:2}
 .b-foot .b-text{text-align:center;line-height:1.15;font-size:4.400pt}.b-text strong{display:block;margin-top:.25mm;font-size:5pt;color:#fff}
