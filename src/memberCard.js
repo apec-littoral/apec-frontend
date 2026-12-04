@@ -94,13 +94,6 @@ const FLOURISH = (className) => `<svg class="flourish ${className}" viewBox="0 0
 
 const FEATURE_SHIELD = `<svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="dShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1473e6"/><stop offset="1" stop-color="#082c86"/></linearGradient></defs><path fill="url(#dShield)" d="M32 1 3 12v22c0 19 12 31 29 37 17-6 29-18 29-37V12Z"/><path fill="none" stroke="#fff" stroke-width="3" d="M32 8 10 16.500V34c0 14 9 24 22 29 13-5 22-15 22-29V16.500Z"/><path fill="none" stroke="#fff" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round" d="m20 35 9 9 16-18"/></svg>`;
 
-export function remainingDays(expiresOn, today) {
-  if (!expiresOn) return 'Illimité';
-  const days = Math.round((Date.parse(`${expiresOn}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000);
-  if (days < 0) return 'Aucun';
-  return `${days} j (au ${today.split('-').reverse().join('/')})`;
-}
-
 import { ASSOCIATION } from './association.js';
 
 // Signataire des cartes : a mettre a jour avec la signature si le president change.
@@ -142,7 +135,6 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     ['factory', 'Usine', escapeHtml(member.company), member.company],
     ['calendar', 'Date d’adhésion', longDate(member.joined_on) || '—', '', true],
     ['expiry', 'Date d’expiration', longDate(member.expires_on) || 'Illimitée', '', !member.expires_on],
-    ['clock', 'Jours restants', remainingDays(member.expires_on, today), remainingDays(member.expires_on, today), !member.expires_on],
     ['calendar', 'Validité', !member.active ? 'Suspendue' : expired ? 'Expirée' : member.expires_on ? 'Limitée' : 'Illimitée', '', !member.expires_on],
   ].map(([name, label, html, text, plain], index) => {
     const dark = plain && index > 6;
