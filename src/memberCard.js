@@ -249,5 +249,20 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="b-foot">${BACK_ICONS.lock}<span class="b-text">Cette carte est strictement personnelle. Toute reproduction est interdite.<strong>${ASSOCIATION.website} &nbsp;•&nbsp; ${ASSOCIATION.email} &nbsp;•&nbsp; ${ASSOCIATION.phone}</strong></span>${BACK_ICONS.lock}</div>
     <span class="frame"></span>
   </article>
-</main></body></html>`;
+</main>
+<script>
+(function(){
+  function fit(el){
+    var min = 2.6, step = 0.15, guard = 80;
+    var size = parseFloat(el.style.fontSize || getComputedStyle(el).fontSize);
+    if (!size) return;
+    while (el.scrollWidth > el.clientWidth + 0.5 && size > min && guard-- > 0) {
+      size -= step;
+      el.style.fontSize = size.toFixed(2) + 'pt';
+    }
+  }
+  document.querySelectorAll('.row span, .name, .role').forEach(fit);
+})();
+</script>
+</body></html>`;
 }
