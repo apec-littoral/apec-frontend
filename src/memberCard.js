@@ -131,13 +131,12 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     ['phone', 'Téléphone', [member.phone, member.phone2].filter(Boolean).join(' / ')],
     ['mail', 'Email', member.email],
   ].filter(([, , value]) => value)
-    .map(([name, label, value]) => `<div class="row"><i>${ICONS[name]}</i><div><small>${label}</small><span style="font-size:${fitSize(value, 5.6, 32)}">${escapeHtml(value)}</span></div></div>`)
+    .map(([name, label, value]) => `<div class="row"><i>${ICONS[name]}</i><div><small>${label}</small><span style="font-size:${fitSize(value, 6.2, 20)}">${escapeHtml(value)}</span></div></div>`)
     .join('');
 
   const table = [
     ['person', 'Nom et prénoms', escapeHtml(fullName), fullName],
     ['badge', 'Qualité', escapeHtml(member.quality || 'Membre'), member.quality || 'Membre'],
-    ['tie', 'Fonction', escapeHtml(member.role || '—'), member.role || '—'],
     ['card', 'N° de membre', escapeHtml(member.membership_number), member.membership_number],
     ['shield', 'Statut', `<em class="state">${valid ? '✓' : '✕'}</em> ${valid ? 'ACTIF' : 'NON ACTIF'}`, 'NON ACTIF'],
     ['factory', 'Usine', escapeHtml(member.company), member.company],
@@ -174,15 +173,15 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .status i{display:flex;align-items:center;justify-content:center;width:2.400mm;height:2.400mm;border-radius:.4mm;background:#fff;color:${valid ? '#178a35' : '#b3362f'};font-style:normal;font-size:5.500pt}
 .portrait{left:2.200mm;top:21.800mm;width:19.500mm;height:24.500mm;object-fit:cover;border:.5mm solid #22a447;border-radius:2.500mm;background:#e8f1f7;z-index:2}
 .initials{display:flex;align-items:center;justify-content:center;font-size:17pt;font-weight:800;color:#0b3a9e}
-.name{left:23.500mm;top:19mm;width:37.500mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;line-height:4mm;height:4mm}
+.name{left:23.500mm;top:19mm;width:37.500mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;line-height:4mm;height:4mm;text-shadow:.12mm 0 currentColor,-.12mm 0 currentColor,0 .12mm currentColor,0 -.12mm currentColor}
 .name.long{top:19.200mm;height:4.400mm;white-space:normal;line-height:2.200mm;overflow-wrap:anywhere}.name.long+.role{top:23.700mm}
-.role{left:23.500mm;top:23.200mm;width:37.500mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;text-transform:uppercase;color:#0b3a9e;line-height:3mm;height:3mm}
+.role{left:23.500mm;top:23.200mm;width:37.500mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;text-transform:uppercase;color:#0b3a9e;line-height:3mm;height:3mm;text-shadow:.12mm 0 currentColor,-.12mm 0 currentColor,0 .12mm currentColor,0 -.12mm currentColor}
 .rows{left:23.700mm;top:27mm;width:37.300mm}
 .row{display:flex;gap:1.300mm;height:4.150mm;align-items:center}
 .row i{flex:none;width:3.500mm;height:3.500mm;border-radius:.8mm;background:#1450b4;display:flex;align-items:center;justify-content:center}.row i svg{width:2.400mm;height:2.400mm}
 .row div{min-width:0;line-height:1.08}
-.row small{display:block;font-size:4.300pt;font-weight:700;color:#178a35}
-.row span{display:block;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{display:block;font-size:4.700pt;font-weight:700;color:#178a35}
+.row span{display:block;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:.10mm 0 currentColor,-.10mm 0 currentColor,0 .10mm currentColor,0 -.10mm currentColor}
 .qr{left:64.500mm;top:21.800mm;width:17mm;height:17mm;border:.4mm solid #1450b4;border-radius:1.500mm;background:#fff;overflow:hidden;z-index:2}
 .qr img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 /* Le logo central reste petit pour ne pas gener la lecture du code. */
@@ -235,8 +234,8 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="title"><b>APEC-<em>LIT</em></b><strong>Association des promoteurs<br>d’eau conditionnée « Pure Water »<br>du Littoral</strong><u></u><span>CARTE DE MEMBRE OFFICIELLE</span></div>
     <div class="status"><i>${valid ? '✓' : '✕'}</i>${valid ? 'ACTIF' : 'NON ACTIF'}</div>
     ${portrait}
-    <div class="name${fullName.length > 24 ? ' long' : ''}" style="font-size:${fullName.length > 24 ? fitSize(fullName, 6.4, 44) : fitSize(fullName, 11, 14)}">${escapeHtml(fullName)}</div>
-    <div class="role" style="font-size:${fitSize(role, 7.4, 20)}">${escapeHtml(role)}</div>
+    <div class="name${fullName.length > 24 ? ' long' : ''}" style="font-size:${fullName.length > 24 ? fitSize(fullName, 7, 40) : fitSize(fullName, 12, 13)}">${escapeHtml(fullName)}</div>
+    <div class="role" style="font-size:${fitSize(role, 8.2, 18)}">${escapeHtml(role)}</div>
     <div class="rows">${rows}</div>
     <div class="qr"><img src="${qrUrl}" alt="QR code de vérification de l’adhésion"><img class="qr-logo" src="${logoUrl}" alt=""></div>
     ${WAVES}
