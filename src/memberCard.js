@@ -69,8 +69,6 @@ const BACK_DECOR = `<svg class="decor" viewBox="0 0 856 540" preserveAspectRatio
 </defs>
 <ellipse cx="30" cy="250" rx="90" ry="190" fill="url(#dMist)"/><ellipse cx="200" cy="30" rx="110" ry="60" fill="url(#dMist)" opacity=".6"/>
 <path fill="url(#dBlue)" d="M752 0H856V480C851 420 852 340 853 250C854 140 826 56 752 0Z"/>
-<path fill="url(#dGreen)" d="M748 4C830 54 856 140 854 252C853 320 849 372 840 408C843 360 843 305 843 250C842 142 815 62 748 4Z"/>
-<path fill="none" stroke="url(#dSky)" stroke-width="3" d="M730 8C812 62 838 146 837 250C836 312 835 356 831 392"/>
 <path fill="url(#dBlue)" d="M0 70C20 170 18 300 11 380L0 440Z"/>
 <path fill="none" stroke="url(#dSky)" stroke-width="4" d="M24 24C8 90 25 190 24 270C23 330 17 380 10 420"/>
 <path fill="url(#dSky)" d="M0 398C48 414 112 466 330 476H0Z"/>
