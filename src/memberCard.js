@@ -185,9 +185,9 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .decor{left:0;top:0;width:100%;height:100%}
 .frame{inset:0;border:.9mm solid #0a3a9e;border-radius:3mm;box-shadow:inset 0 0 0 .3mm #fff,inset 0 0 0 .55mm #35a8ee;z-index:6;pointer-events:none}
 .b-logo{left:5.200mm;top:4.300mm;width:17.200mm;height:17.200mm;object-fit:contain}
-.b-assoc{left:23mm;width:41mm;top:2.200mm;text-align:center;font-size:4.300pt;font-weight:900;line-height:1.18;color:#0b3a9e;text-transform:uppercase;white-space:nowrap;overflow:visible}
-.b-name{left:24mm;width:41mm;top:5.500mm;text-align:center;font-size:20pt;font-weight:900;line-height:1;color:#0b3a9e;white-space:nowrap}.b-name em{font-style:normal;color:#178a35}
-.table{left:24.700mm;top:12.500mm;width:39.600mm}
+.b-assoc{left:23mm;width:41mm;top:3.100mm;text-align:center;font-size:4.900pt;font-weight:900;line-height:1.26;color:#0b3a9e;text-transform:uppercase;white-space:nowrap;overflow:visible}
+.b-name{left:24mm;width:41mm;top:9.800mm;text-align:center;font-size:20pt;font-weight:900;line-height:1;color:#0b3a9e;white-space:nowrap}.b-name em{font-style:normal;color:#178a35}
+.table{left:24.700mm;top:17.000mm;width:39.600mm}
 .table h2{margin:0 0 .25mm;height:2.900mm;line-height:2.900mm;text-align:center;background:linear-gradient(90deg,#0a2f8f,#0b4ab8,#0a2f8f);border-radius:1.500mm;color:#fff;font-size:5.300pt}
 .rows-box{border:.25mm solid #4c86d6;border-radius:1.500mm;overflow:hidden;background:#fff}.rows-box .tr:first-child{border-top:0}
 .tr{display:grid;grid-template-columns:4mm 15.600mm minmax(0,1fr);align-items:center;height:3.060mm;border-top:.15mm solid #b8ccec}
@@ -237,7 +237,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   <article class="card back">
     ${BACK_DECOR}
     <img class="b-logo" src="${logoUrl}" alt="Logo APEC-LIT">
-    <div class="b-assoc">Association des promoteurs d’eau<br>conditionnée « Pure Water » du Littoral</div>
+    <div class="b-assoc">Association des promoteurs d’eau<br>conditionnée « Pure Water »<br>du Littoral</div>
     <div class="b-name">APEC-<em>LIT</em></div>
     <div class="table"><h2>INFORMATIONS PERSONNELLES</h2><div class="rows-box">${table}</div></div>
     <div class="feature one">${FEATURE_SHIELD}<div>Membre<br>officiel<br><em>APEC-LIT</em></div></div>
