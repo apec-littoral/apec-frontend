@@ -187,7 +187,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .b-assoc{left:23mm;width:41mm;top:3.100mm;text-align:center;font-size:4.900pt;font-weight:900;line-height:1.26;color:#0b3a9e;text-transform:uppercase;white-space:nowrap;overflow:visible}
 .b-name{left:24mm;width:41mm;top:9.800mm;text-align:center;font-size:20pt;font-weight:900;line-height:1;color:#0b3a9e;white-space:nowrap}.b-name em{font-style:normal;color:#178a35}
 .table{left:24.700mm;top:17.000mm;width:39.600mm}
-.table h2{margin:0 0 .25mm;height:2.900mm;line-height:2.900mm;text-align:center;background:linear-gradient(90deg,#0a2f8f,#0b4ab8,#0a2f8f);border-radius:1.500mm;color:#fff;font-size:5.300pt}
+.table h2{margin:0 0 1mm;height:2.900mm;line-height:2.900mm;text-align:center;background:linear-gradient(90deg,#0a2f8f,#0b4ab8,#0a2f8f);border-radius:1.500mm;color:#fff;font-size:5.300pt}
 .rows-box{border:.25mm solid #4c86d6;border-radius:1.500mm;overflow:hidden;background:#fff}.rows-box .tr:first-child{border-top:0}
 .tr{display:grid;grid-template-columns:4mm 15.600mm minmax(0,1fr);align-items:center;height:3.060mm;border-top:.15mm solid #b8ccec}
 .tr i{display:flex;justify-content:center;color:#0b3fa8}.tr i svg{width:2.350mm;height:2.350mm}
