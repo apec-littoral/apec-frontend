@@ -118,16 +118,16 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   const mark = (data, className, label) => valid && data?.startsWith('data:image/png;base64,') ? `<img class="${className}" src="${escapeHtml(data)}" alt="${label}">` : '';
   const missingMarks = valid && !(assets.stamp && assets.signature);
   const rowDefs = [
-    ['pin', 'Département / Commune', member.commune || 'LITTORAL', true],
-    ['home', 'Adresse complète', member.address, true],
-    ['phone', 'Téléphone', [member.phone, member.phone2].filter(Boolean).join(' / '), false],
-    ['mail', 'Email', member.email, true],
+    ['pin', 'Département / Commune', member.commune || 'LITTORAL'],
+    ['home', 'Adresse complète', member.address],
+    ['phone', 'Téléphone', [member.phone, member.phone2].filter(Boolean).join(' / ')],
+    ['mail', 'Email', member.email],
   ].filter(([, , value]) => value);
   // Les 4 lignes partagent une seule taille, calculee sur la valeur la plus longue.
   const longestRowValue = rowDefs.reduce((longest, [, , value]) => value.length > longest.length ? value : longest, '');
   const rowFontSize = fitSize(longestRowValue, 6.2, 20);
   const rows = rowDefs
-    .map(([name, label, value, light]) => `<div class="row${light ? ' light' : ''}"><i>${ICONS[name]}</i><div><small>${label}</small><span style="font-size:${rowFontSize}">${escapeHtml(value)}</span></div></div>`)
+    .map(([name, label, value]) => `<div class="row"><i>${ICONS[name]}</i><div><small>${label}</small><span style="font-size:${rowFontSize}">${escapeHtml(value)}</span></div></div>`)
     .join('');
 
   const table = [
@@ -176,7 +176,6 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .row div{min-width:0;line-height:1.08}
 .row small{display:block;font-size:4.700pt;font-weight:700;color:#178a35}
 .row span{display:block;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.light span{font-weight:700}
 .qr{left:64.500mm;top:21.800mm;width:17mm;height:17mm;border:.4mm solid #1450b4;border-radius:1.500mm;background:#fff;overflow:hidden;z-index:2}
 .qr img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 /* Le logo central reste petit pour ne pas gener la lecture du code. */
