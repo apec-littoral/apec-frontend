@@ -117,13 +117,17 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   // Le cachet et la signature ne sont apposes que sur une adhesion active.
   const mark = (data, className, label) => valid && data?.startsWith('data:image/png;base64,') ? `<img class="${className}" src="${escapeHtml(data)}" alt="${label}">` : '';
   const missingMarks = valid && !(assets.stamp && assets.signature);
-  const rows = [
+  const rowDefs = [
     ['pin', 'Département / Commune', member.commune || 'LITTORAL', true],
     ['home', 'Adresse complète', member.address, true],
     ['phone', 'Téléphone', [member.phone, member.phone2].filter(Boolean).join(' / '), false],
     ['mail', 'Email', member.email, true],
-  ].filter(([, , value]) => value)
-    .map(([name, label, value, light]) => `<div class="row${light ? ' light' : ''}"><i>${ICONS[name]}</i><div><small>${label}</small><span style="font-size:${fitSize(value, 6.2, 20)}">${escapeHtml(value)}</span></div></div>`)
+  ].filter(([, , value]) => value);
+  // Les 4 lignes partagent une seule taille, calculee sur la valeur la plus longue.
+  const longestRowValue = rowDefs.reduce((longest, [, , value]) => value.length > longest.length ? value : longest, '');
+  const rowFontSize = fitSize(longestRowValue, 6.2, 20);
+  const rows = rowDefs
+    .map(([name, label, value, light]) => `<div class="row${light ? ' light' : ''}"><i>${ICONS[name]}</i><div><small>${label}</small><span style="font-size:${rowFontSize}">${escapeHtml(value)}</span></div></div>`)
     .join('');
 
   const table = [
