@@ -48,7 +48,6 @@ const BACK_ICONS = {
   shield: solid('<path d="M12 1 3 4.500V12c0 6 4 9.500 9 11 5-1.500 9-5 9-11V4.500z"/><path fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" d="m7.500 12 3.200 3.200 6-6.400"/>'),
   factory: solid('<path d="M2 22V10l6 4v-4l6 4V3h6l2 19zM6 17v2h2v-2zm5 0v2h2v-2zm5 0v2h2v-2z"/>'),
   calendar: solid('<path d="M3 5h3V2h3v3h6V2h3v3h3v4H3z"/><path fill-rule="evenodd" d="M3 10h18v12H3zm3 2.500v2.500h3v-2.500zm4.500 0v2.500h3v-2.500zm4.500 0v2.500h3v-2.500zM6 17v2.500h3V17zm4.500 0v2.500h3V17zm4.500 0v2.500h3V17z"/>'),
-  expiry: line('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5m-8 8.500 3 3 5-5"/>'),
   clock: line('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
   team: solid('<circle cx="12" cy="6" r="4"/><circle cx="4.500" cy="9" r="3"/><circle cx="19.500" cy="9" r="3"/><path d="M0 20c0-5 2-7 5-7 1 0 2 .3 2.500 1C6 16 5.500 18 5.500 20zM24 20c0-5-2-7-5-7-1 0-2 .3-2.500 1 1.500 2 2 4 2 6zM7 22c0-6 2-10 5-10s5 4 5 10z"/><path fill="#fff" d="M12 14.500c-1.500 2.200-2.300 3.400-2.300 4.600a2.300 2.300 0 0 0 4.600 0c0-1.200-.8-2.400-2.300-4.600"/>'),
   lock: line('<path d="M12 2 4 5v7c0 5 3.500 8.500 8 10 4.500-1.500 8-5 8-10V5z"/><rect x="8.500" y="11" width="7" height="5.500" rx="1"/><path d="M10 11V9a2 2 0 0 1 4 0v2"/>'),
@@ -134,10 +133,9 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     ['shield', 'Statut', `<em class="state">${valid ? '✓' : '✕'}</em> ${valid ? 'ACTIF' : 'NON ACTIF'}`, 'NON ACTIF'],
     ['factory', 'Usine', escapeHtml(member.company), member.company],
     ['calendar', 'Date d’adhésion', longDate(member.joined_on) || '—', '', true],
-    ['expiry', 'Date d’expiration', longDate(member.expires_on) || 'Illimitée', '', !member.expires_on],
     ['calendar', 'Validité', !member.active ? 'Suspendue' : expired ? 'Expirée' : member.expires_on ? 'Limitée' : 'Illimitée', '', !member.expires_on],
-  ].map(([name, label, html, text, plain], index) => {
-    const dark = plain && index > 6;
+  ].map(([name, label, html, text, plain], index, rows) => {
+    const dark = plain && index === rows.length - 1;
     const long = String(text).length > (name === 'person' ? 16 : 22);
     return `<div class="tr"><i>${BACK_ICONS[name]}</i><b>${label}</b><span class="${dark ? 'dark' : ''}${long ? ' wrap' : ''}" style="font-size:${long ? fitSize(text, 4.200, 38) : '4.700pt'}">: ${html}</span></div>`;
   }).join('');
