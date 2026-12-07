@@ -272,8 +272,8 @@ function MemberModal({member,close,save}) {
 function PortraitCropModal({file,close,save}) {
   const [source,setSource] = useState('');
   const [imageInfo,setImageInfo] = useState(null);
-  const [zoom,setZoom] = useState(1);
-  const [pan,setPan] = useState({x:.5,y:.5});
+  const [zoom,setZoom] = useState(.85);
+  const [pan,setPan] = useState({x:.5,y:.33});
   const [error,setError] = useState('');
   const cropRef = useRef(null);
   const imageRef = useRef(null);
@@ -281,7 +281,7 @@ function PortraitCropModal({file,close,save}) {
   const aspect = 19.5 / 24.5;
   useEffect(()=>{
     const url = URL.createObjectURL(file);
-    setImageInfo(null); setZoom(1); setPan({x:.5,y:.5}); setError('');
+    setImageInfo(null); setZoom(.85); setPan({x:.5,y:.33}); setError('');
     setSource(url);
     return ()=>URL.revokeObjectURL(url);
   },[file]);
@@ -289,7 +289,7 @@ function PortraitCropModal({file,close,save}) {
     const crop = cropRef.current?.getBoundingClientRect();
     if(!crop || !event.currentTarget.naturalWidth || !event.currentTarget.naturalHeight){setError('Impossible de lire cette image.');return}
     setImageInfo({width:event.currentTarget.naturalWidth,height:event.currentTarget.naturalHeight,boxWidth:crop.width,boxHeight:crop.height});
-    setPan({x:.5,y:.5});
+    setPan({x:.5,y:.33});
   }
   const baseScale = imageInfo ? Math.max(imageInfo.boxWidth/imageInfo.width,imageInfo.boxHeight/imageInfo.height) : 1;
   const renderWidth = imageInfo ? imageInfo.width*baseScale*zoom : 0;
@@ -305,8 +305,9 @@ function PortraitCropModal({file,close,save}) {
   function moveDrag(event){
     const drag=dragRef.current;
     if(!drag || drag.pointerId!==event.pointerId || !imageInfo)return;
-    const overflowX=Math.max(0,renderWidth-imageInfo.boxWidth), overflowY=Math.max(0,renderHeight-imageInfo.boxHeight);
-    setPan({x:overflowX?Math.max(0,Math.min(1,drag.pan.x-(event.clientX-drag.x)/overflowX)):0.5,y:overflowY?Math.max(0,Math.min(1,drag.pan.y-(event.clientY-drag.y)/overflowY)):0.5});
+    const rangeX=Math.abs(renderWidth-imageInfo.boxWidth), rangeY=Math.abs(renderHeight-imageInfo.boxHeight);
+    const directionX=Math.sign(renderWidth-imageInfo.boxWidth), directionY=Math.sign(renderHeight-imageInfo.boxHeight);
+    setPan({x:rangeX?Math.max(0,Math.min(1,drag.pan.x-directionX*(event.clientX-drag.x)/rangeX)):0.5,y:rangeY?Math.max(0,Math.min(1,drag.pan.y-directionY*(event.clientY-drag.y)/rangeY)):0.33});
   }
   function saveCrop(){
     const image=imageRef.current;
@@ -318,10 +319,11 @@ function PortraitCropModal({file,close,save}) {
     canvas.width=480; canvas.height=603;
     const context=canvas.getContext('2d');
     if(!context){setError('Le recadrage est indisponible dans ce navigateur.');return}
+    context.fillStyle='#fff'; context.fillRect(0,0,canvas.width,canvas.height);
     context.drawImage(image,sourceX,sourceY,sourceWidth,sourceHeight,0,0,canvas.width,canvas.height);
     save(canvas.toDataURL('image/jpeg',0.78));
   }
-  return <div className="modal-backdrop portrait-crop-backdrop" onMouseDown={event=>event.target===event.currentTarget&&close()}><section className="portrait-crop-modal" role="dialog" aria-modal="true" aria-labelledby="crop-title"><div className="modal-heading"><div><span className="eyebrow">PHOTO DU MEMBRE</span><h2 id="crop-title">Recadrer la photo</h2><p>Faites glisser l’image et ajustez le zoom pour garder la tête dans le cadre.</p></div><button type="button" className="icon-button" onClick={close} aria-label="Fermer"><X/></button></div><div ref={cropRef} className="portrait-crop-window" style={{aspectRatio:aspect}} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={()=>{dragRef.current=null}} onPointerCancel={()=>{dragRef.current=null}}>{source && <img ref={imageRef} src={source} onLoad={imageLoaded} onError={()=>setError('Impossible de lire cette image.')} alt="Aperçu du recadrage" draggable="false" style={imageInfo?{width:renderWidth,height:renderHeight,left,top,opacity:1}:{opacity:0}}/>}<span className="portrait-crop-guide"/></div><label className="portrait-zoom">Zoom<input type="range" min="1" max="3" step="0.01" value={zoom} onChange={event=>setZoom(Number(event.target.value))}/></label>{error && <div className="form-error">{error}</div>}<div className="modal-actions"><button type="button" className="button outline" onClick={close}>Annuler</button><button type="button" className="button primary" onClick={saveCrop} disabled={!imageInfo}>Valider le cadrage</button></div></section></div>
+  return <div className="modal-backdrop portrait-crop-backdrop" onMouseDown={event=>event.target===event.currentTarget&&close()}><section className="portrait-crop-modal" role="dialog" aria-modal="true" aria-labelledby="crop-title"><div className="modal-heading"><div><span className="eyebrow">PHOTO DU MEMBRE</span><h2 id="crop-title">Recadrer la photo</h2><p>Déplacez l’image pour laisser un peu d’espace au-dessus de la tête. Le fond blanc complète les bords si nécessaire.</p></div><button type="button" className="icon-button" onClick={close} aria-label="Fermer"><X/></button></div><div ref={cropRef} className="portrait-crop-window" style={{aspectRatio:aspect}} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={()=>{dragRef.current=null}} onPointerCancel={()=>{dragRef.current=null}}>{source && <img ref={imageRef} src={source} onLoad={imageLoaded} onError={()=>setError('Impossible de lire cette image.')} alt="Aperçu du recadrage" draggable="false" style={imageInfo?{width:renderWidth,height:renderHeight,left,top,opacity:1}:{opacity:0}}/>}<span className="portrait-crop-guide"/></div><label className="portrait-zoom">Zoom<input type="range" min="0.7" max="3" step="0.01" value={zoom} onChange={event=>setZoom(Number(event.target.value))}/></label>{error && <div className="form-error">{error}</div>}<div className="modal-actions"><button type="button" className="button outline" onClick={close}>Annuler</button><button type="button" className="button primary" onClick={saveCrop} disabled={!imageInfo}>Valider le cadrage</button></div></section></div>
 }
 
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
