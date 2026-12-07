@@ -5,6 +5,16 @@
 .photo-copy b{font-size:11px;color:hsl(var(--accent-h) calc(var(--accent-s) * 23.3%) 28.6%)}.photo-copy small{font-size:9px;color:hsl(var(--accent-h) calc(var(--accent-s) * 6.7%) 55.9%)}
 .photo-pick{position:relative;display:inline-flex!important;margin-top:3px;border:1px solid hsl(var(--accent-h) calc(var(--accent-s) * 20.7%) 88.6%);border-radius:6px;background:#fff;color:hsl(var(--accent-h) calc(var(--accent-s) * 49.7%) 31.2%)!important;padding:6px 9px;font-size:9px!important;cursor:pointer}
 .photo-pick input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important}
+.photo-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.photo-actions .photo-pick{margin-top:3px;font-weight:700}.photo-file-input{display:none!important}
+.photo-preview{width:59px;height:74px;border-radius:7px}
+.portrait-crop-backdrop{z-index:30}
+.portrait-crop-modal{width:min(100%,520px);max-height:94vh;overflow:auto;padding:24px;background:#fff;border-radius:15px;box-shadow:0 25px 80px #071a3740}
+.portrait-crop-window{position:relative;width:min(82vw,420px,38vh);margin:0 auto 16px;overflow:hidden;border-radius:9px;background:#102744;cursor:grab;touch-action:none;user-select:none}
+.portrait-crop-window:active{cursor:grabbing}.portrait-crop-window img{position:absolute;max-width:none;pointer-events:none;user-select:none}
+.portrait-crop-guide{position:absolute;inset:0;pointer-events:none;border:1px solid #ffffffd9;box-shadow:inset 0 0 0 1px #12213a44}
+.portrait-crop-guide:before{content:"";position:absolute;left:50%;top:15%;width:40%;height:33%;transform:translateX(-50%);border:1px dashed #ffffffa6;border-radius:50%}
+.portrait-zoom{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-size:11px;font-weight:700;color:var(--ink)}.portrait-zoom input{flex:1;accent-color:var(--accent-button)}
+html[data-theme="dark"] .portrait-crop-modal{background:hsl(var(--accent-h) calc(var(--accent-s) * 18.6%) 11.6%)}
 @media(max-width:650px){.photo-upload-row{margin-bottom:14px}}
 
 .brand-logo{display:block;width:44px;height:44px;flex:none;object-fit:contain;border-radius:50%;background:#fff}

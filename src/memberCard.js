@@ -242,7 +242,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="b-assoc">Association des promoteurs d’eau<br>conditionnée « Pure Water »<br>du Littoral</div>
     <div class="b-name">APEC-<em>LIT</em></div>
     <div class="table"><h2>INFORMATIONS PERSONNELLES</h2><div class="rows-box">${table}</div></div>
-    <div class="feature one">${FEATURE_SHIELD}<div>Membre<br>officiel<br><em>APEC-LIT</em></div></div>
+    <div class="feature one">${FEATURE_SHIELD}<div>Carte de<br>Membre<br>Officiel</div></div>
     <span class="feature-sep"></span>
     <div class="feature two">${BACK_ICONS.team}<div>Engagé pour<br>une eau de qualité</div></div>
     ${rightArt}
