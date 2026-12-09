@@ -225,7 +225,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   <article class="card front">
     ${splash}${DROP}
     <img class="logo" src="${logoUrl}" alt="Logo APEC-LIT">
-    <div class="title"><b>APEC-<em>LIT</em></b><strong>Association des promoteurs<br>d’eau conditionnée « Pure Water »<br>du Littoral</strong><u></u><span>CARTE DE MEMBRE OFFICIELLE</span></div>
+    <div class="title"><b>APEC-<em>LIT</em></b><strong>Association des promoteurs<br>d’eau conditionnée « Pure Water »<br>du Littoral</strong><u></u><span>CARTE OFFICIELLE DE MEMBRE</span></div>
     <div class="status"><i>${valid ? '✓' : '✕'}</i>${valid ? 'ACTIF' : 'NON ACTIF'}</div>
     ${portrait}
     <div class="name${fullName.length > 24 ? ' long' : ''}" style="font-size:${fullName.length > 24 ? fitSize(fullName, 7, 40) : fitSize(fullName, 12, 13)}">${escapeHtml(fullName)}</div>
@@ -242,7 +242,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="b-assoc">Association des promoteurs d’eau<br>conditionnée « Pure Water »<br>du Littoral</div>
     <div class="b-name">APEC-<em>LIT</em></div>
     <div class="table"><h2>INFORMATIONS PERSONNELLES</h2><div class="rows-box">${table}</div></div>
-    <div class="feature one">${FEATURE_SHIELD}<div>Carte de<br>Membre<br>Officiel</div></div>
+    <div class="feature one">${FEATURE_SHIELD}<div>Carte<br>officielle<br>de membre</div></div>
     <span class="feature-sep"></span>
     <div class="feature two">${BACK_ICONS.team}<div>Engagé pour<br>une eau de qualité</div></div>
     ${rightArt}
