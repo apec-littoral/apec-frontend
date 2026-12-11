@@ -102,8 +102,8 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   const valid = member.active && (!member.expires_on || member.expires_on >= new Date().toLocaleDateString('sv-SE', { timeZone: 'Africa/Porto-Novo' }));
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Africa/Porto-Novo' });
   const expired = Boolean(member.expires_on) && member.expires_on < today;
-  const initials = `${member.first_name?.[0] || ''}${member.last_name?.[0] || ''}`;
-  const fullName = `${member.first_name} ${String(member.last_name || '').toLocaleUpperCase('fr-FR')}`;
+  const initials = `${member.last_name?.[0] || ''}${member.first_name?.[0] || ''}`;
+  const fullName = `${String(member.last_name || '').toLocaleUpperCase('fr-FR')} ${member.first_name}`;
   const role = member.role || 'Membre de l’APEC-LIT';
   // Vraie photo d'eclaboussure si fournie (URL propre, sans donnees sensibles) ; sinon le dessin vectoriel.
   const splash = splashUrl ? `<img class="splash" src="${escapeHtml(splashUrl)}" alt="">` : SPLASH;
