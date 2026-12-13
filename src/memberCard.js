@@ -105,6 +105,9 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   const initials = `${member.last_name?.[0] || ''}${member.first_name?.[0] || ''}`;
   const fullName = `${String(member.last_name || '').toLocaleUpperCase('fr-FR')} ${member.first_name}`;
   const role = member.role || 'Membre de l’APEC-LIT';
+  // Le nom reste toujours au moins aussi grand que la fonction, meme quand le nom est tres long.
+  const nameFontSize = fullName.length > 24 ? fitSize(fullName, 7, 40) : fitSize(fullName, 12, 13);
+  const roleFontSize = `${Math.min(parseFloat(fitSize(role, 8.2, 18)), parseFloat(nameFontSize)).toFixed(2)}pt`;
   // Vraie photo d'eclaboussure si fournie (URL propre, sans donnees sensibles) ; sinon le dessin vectoriel.
   const splash = splashUrl ? `<img class="splash" src="${escapeHtml(splashUrl)}" alt="">` : SPLASH;
   // Goutte/slogan/mains tires de l'image fournie par le client (sans cachet ni signature, qui restent dynamiques) ; sinon le dessin vectoriel.
@@ -228,8 +231,8 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="title"><b>APEC-<em>LIT</em></b><strong>Association des promoteurs<br>d’eau conditionnée « Pure Water »<br>du Littoral</strong><u></u><span>CARTE OFFICIELLE DE MEMBRE</span></div>
     <div class="status"><i>${valid ? '✓' : '✕'}</i>${valid ? 'ACTIF' : 'NON ACTIF'}</div>
     ${portrait}
-    <div class="name${fullName.length > 24 ? ' long' : ''}" style="font-size:${fullName.length > 24 ? fitSize(fullName, 7, 40) : fitSize(fullName, 12, 13)}">${escapeHtml(fullName)}</div>
-    <div class="role" style="font-size:${fitSize(role, 8.2, 18)}">${escapeHtml(role)}</div>
+    <div class="name${fullName.length > 24 ? ' long' : ''}" style="font-size:${nameFontSize}">${escapeHtml(fullName)}</div>
+    <div class="role" style="font-size:${roleFontSize}">${escapeHtml(role)}</div>
     <div class="rows">${rows}</div>
     <div class="qr"><img src="${qrUrl}" alt="QR code de vérification de l’adhésion"><img class="qr-logo" src="${logoUrl}" alt=""></div>
     ${WAVES}
