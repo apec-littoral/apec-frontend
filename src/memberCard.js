@@ -228,7 +228,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="title"><b>APEC-<em>LIT</em></b><strong>Association des promoteurs<br>d’eau conditionnée « Pure Water »<br>du Littoral</strong><u></u><span>CARTE OFFICIELLE DE MEMBRE</span></div>
     <div class="status"><i>${valid ? '✓' : '✕'}</i>${valid ? 'ACTIF' : 'NON ACTIF'}</div>
     ${portrait}
-    <div class="name${fullName.length > 24 ? ' long' : ''}" style="font-size:${fullName.length > 24 ? fitSize(fullName, 7.8, 40) : fitSize(fullName, 13.5, 14)}">${escapeHtml(fullName)}</div>
+    <div class="name${fullName.length > 24 ? ' long' : ''}" style="font-size:${fullName.length > 24 ? fitSize(fullName, 7, 40) : fitSize(fullName, 12, 13)}">${escapeHtml(fullName)}</div>
     <div class="role" style="font-size:${fitSize(role, 8.2, 18)}">${escapeHtml(role)}</div>
     <div class="rows">${rows}</div>
     <div class="qr"><img src="${qrUrl}" alt="QR code de vérification de l’adhésion"><img class="qr-logo" src="${logoUrl}" alt=""></div>
