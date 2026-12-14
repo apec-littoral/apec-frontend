@@ -260,13 +260,22 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   function fit(el){
     var min = 2.6, step = 0.15, guard = 80;
     var size = parseFloat(el.style.fontSize || getComputedStyle(el).fontSize);
-    if (!size) return;
+    if (!size) return size;
     while (el.scrollWidth > el.clientWidth + 0.5 && size > min && guard-- > 0) {
       size -= step;
       el.style.fontSize = size.toFixed(2) + 'pt';
     }
+    return size;
   }
-  document.querySelectorAll('.row span, .name, .role').forEach(fit);
+  document.querySelectorAll('.row span').forEach(fit);
+  var nameEl = document.querySelector('.name');
+  var roleEl = document.querySelector('.role');
+  var nameSize = nameEl ? fit(nameEl) : null;
+  var roleSize = roleEl ? fit(roleEl) : null;
+  // La fonction ne doit jamais paraitre plus grande que le nom, meme apres l'ajustement reel du navigateur.
+  if (nameEl && roleEl && roleSize > nameSize) {
+    roleEl.style.fontSize = nameSize.toFixed(2) + 'pt';
+  }
 })();
 </script>
 </body></html>`;
