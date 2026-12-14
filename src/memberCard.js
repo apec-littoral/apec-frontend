@@ -105,9 +105,10 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   const initials = `${member.last_name?.[0] || ''}${member.first_name?.[0] || ''}`;
   const fullName = `${String(member.last_name || '').toLocaleUpperCase('fr-FR')} ${member.first_name}`;
   const role = member.role || 'Membre de l’APEC-LIT';
-  // Le nom reste toujours au moins aussi grand que la fonction, meme quand le nom est tres long.
+  // La fonction (majuscules, bleue, grasse) parait visuellement plus grande que le nom a taille egale :
+  // on lui garde un ecart net (80%) plutot qu'un simple plafond egal.
   const nameFontSize = fullName.length > 24 ? fitSize(fullName, 7, 40) : fitSize(fullName, 12, 13);
-  const roleFontSize = `${Math.min(parseFloat(fitSize(role, 8.2, 18)), parseFloat(nameFontSize)).toFixed(2)}pt`;
+  const roleFontSize = `${Math.min(parseFloat(fitSize(role, 8.2, 18)), parseFloat(nameFontSize) * 0.8).toFixed(2)}pt`;
   // Vraie photo d'eclaboussure si fournie (URL propre, sans donnees sensibles) ; sinon le dessin vectoriel.
   const splash = splashUrl ? `<img class="splash" src="${escapeHtml(splashUrl)}" alt="">` : SPLASH;
   // Goutte/slogan/mains tires de l'image fournie par le client (sans cachet ni signature, qui restent dynamiques) ; sinon le dessin vectoriel.
@@ -272,9 +273,9 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   var roleEl = document.querySelector('.role');
   var nameSize = nameEl ? fit(nameEl) : null;
   var roleSize = roleEl ? fit(roleEl) : null;
-  // La fonction ne doit jamais paraitre plus grande que le nom, meme apres l'ajustement reel du navigateur.
-  if (nameEl && roleEl && roleSize > nameSize) {
-    roleEl.style.fontSize = nameSize.toFixed(2) + 'pt';
+  // La fonction doit rester nettement plus petite que le nom, meme apres l'ajustement reel du navigateur.
+  if (nameEl && roleEl && roleSize > nameSize * 0.8) {
+    roleEl.style.fontSize = (nameSize * 0.8).toFixed(2) + 'pt';
   }
 })();
 </script>
