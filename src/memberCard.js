@@ -105,10 +105,10 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   const initials = `${member.last_name?.[0] || ''}${member.first_name?.[0] || ''}`;
   const fullName = `${String(member.last_name || '').toLocaleUpperCase('fr-FR')} ${member.first_name}`;
   const role = member.role || 'Membre de l’APEC-LIT';
-  // La fonction (majuscules, bleue, grasse) parait visuellement plus grande que le nom a taille egale :
-  // on lui garde un ecart net (80%) plutot qu'un simple plafond egal.
+  // La fonction (majuscules, bleue, grasse) parait visuellement plus grande que le nom a taille egale,
+  // voire a 80% de sa taille : mesure sur de vraies cartes, il faut un ecart net (65%) pour que ca se voie.
   const nameFontSize = fullName.length > 24 ? fitSize(fullName, 7, 40) : fitSize(fullName, 12, 13);
-  const roleFontSize = `${Math.min(parseFloat(fitSize(role, 8.2, 18)), parseFloat(nameFontSize) * 0.8).toFixed(2)}pt`;
+  const roleFontSize = `${Math.min(parseFloat(fitSize(role, 7, 18)), parseFloat(nameFontSize) * 0.65).toFixed(2)}pt`;
   // Vraie photo d'eclaboussure si fournie (URL propre, sans donnees sensibles) ; sinon le dessin vectoriel.
   const splash = splashUrl ? `<img class="splash" src="${escapeHtml(splashUrl)}" alt="">` : SPLASH;
   // Goutte/slogan/mains tires de l'image fournie par le client (sans cachet ni signature, qui restent dynamiques) ; sinon le dessin vectoriel.
@@ -274,8 +274,8 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   var nameSize = nameEl ? fit(nameEl) : null;
   var roleSize = roleEl ? fit(roleEl) : null;
   // La fonction doit rester nettement plus petite que le nom, meme apres l'ajustement reel du navigateur.
-  if (nameEl && roleEl && roleSize > nameSize * 0.8) {
-    roleEl.style.fontSize = (nameSize * 0.8).toFixed(2) + 'pt';
+  if (nameEl && roleEl && roleSize > nameSize * 0.65) {
+    roleEl.style.fontSize = (nameSize * 0.65).toFixed(2) + 'pt';
   }
 })();
 </script>
