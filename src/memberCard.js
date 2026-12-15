@@ -277,6 +277,19 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   if (nameEl && roleEl && roleSize > nameSize * 0.65) {
     roleEl.style.fontSize = (nameSize * 0.65).toFixed(2) + 'pt';
   }
+  // Les polices de secours (selon le navigateur/appareil) n'ont pas toutes les memes metriques
+  // qu'Arial : le bandeau "CARTE OFFICIELLE DE MEMBRE" peut donc rendre plus haut que prevu et
+  // coller au nom. On mesure sa position reelle au lieu de deviner une marge fixe en mm.
+  var titleEl = document.querySelector('.title');
+  var rowsEl = document.querySelector('.rows');
+  if (titleEl && nameEl) {
+    var margin = 9; // ~1.2mm dans l'espace zoome de la carte
+    var wantedTop = titleEl.offsetTop + titleEl.offsetHeight + margin;
+    var shift = wantedTop - nameEl.offsetTop;
+    nameEl.style.top = wantedTop + 'px';
+    if (roleEl) roleEl.style.top = (roleEl.offsetTop + shift) + 'px';
+    if (rowsEl) rowsEl.style.top = (rowsEl.offsetTop + shift) + 'px';
+  }
 })();
 </script>
 </body></html>`;
