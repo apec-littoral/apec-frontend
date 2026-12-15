@@ -4,12 +4,6 @@ function escapeHtml(value) {
   })[char]);
 }
 
-// Reduit la police des textes longs pour qu'ils restent dans la carte.
-function fitSize(text, base, maxChars) {
-  const length = String(text || '').length;
-  return `${(length > maxChars ? Math.max(base * maxChars / length, base * 0.45) : base).toFixed(2)}pt`;
-}
-
 const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
 
 const ICONS = {
@@ -105,10 +99,6 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
   const initials = `${member.last_name?.[0] || ''}${member.first_name?.[0] || ''}`;
   const fullName = `${String(member.last_name || '').toLocaleUpperCase('fr-FR')} ${member.first_name}`;
   const role = member.role || 'Membre de l’APEC-LIT';
-  // La fonction (majuscules, bleue, grasse) parait visuellement plus grande que le nom a taille egale,
-  // voire a 80% de sa taille : mesure sur de vraies cartes, il faut un ecart net (65%) pour que ca se voie.
-  const nameFontSize = fullName.length > 24 ? fitSize(fullName, 7, 40) : fitSize(fullName, 12, 13);
-  const roleFontSize = `${Math.min(parseFloat(fitSize(role, 7, 18)), parseFloat(nameFontSize) * 0.65).toFixed(2)}pt`;
   // Vraie photo d'eclaboussure si fournie (URL propre, sans donnees sensibles) ; sinon le dessin vectoriel.
   const splash = splashUrl ? `<img class="splash" src="${escapeHtml(splashUrl)}" alt="">` : SPLASH;
   // Goutte/slogan/mains tires de l'image fournie par le client (sans cachet ni signature, qui restent dynamiques) ; sinon le dessin vectoriel.
@@ -127,11 +117,8 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     ['phone', 'Téléphone', [member.phone, member.phone2].filter(Boolean).join(' / ')],
     ['mail', 'Email', member.email],
   ].filter(([, , value]) => value);
-  // Les 4 lignes partagent une seule taille, calculee sur la valeur la plus longue.
-  const longestRowValue = rowDefs.reduce((longest, [, , value]) => value.length > longest.length ? value : longest, '');
-  const rowFontSize = fitSize(longestRowValue, 6.2, 20);
   const rows = rowDefs
-    .map(([name, label, value]) => `<div class="row"><i>${ICONS[name]}</i><div><small>${label}</small><span style="font-size:${rowFontSize}">${escapeHtml(value)}</span></div></div>`)
+    .map(([name, label, value]) => `<div class="row"><i>${ICONS[name]}</i><div><small>${label}</small><span style="font-size:6.20pt">${escapeHtml(value)}</span></div></div>`)
     .join('');
 
   const table = [
@@ -142,10 +129,9 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     ['factory', 'Usine', escapeHtml(member.company), member.company],
     ['calendar', 'Date d’adhésion', longDate(member.joined_on) || '—', '', true],
     ['calendar', 'Validité', !member.active ? 'Suspendue' : expired ? 'Expirée' : member.expires_on ? 'Limitée' : 'Illimitée', '', !member.expires_on],
-  ].map(([name, label, html, text, plain], index, rows) => {
+  ].map(([name, label, html, , plain], index, rows) => {
     const dark = plain && index === rows.length - 1;
-    const long = String(text).length > (name === 'person' ? 16 : 22);
-    return `<div class="tr"><i>${BACK_ICONS[name]}</i><b>${label}</b><span class="${dark ? 'dark' : ''}${long ? ' wrap' : ''}" style="font-size:${long ? fitSize(text, 4.200, 38) : '4.700pt'}">: ${html}</span></div>`;
+    return `<div class="tr"><i>${BACK_ICONS[name]}</i><b>${label}</b><span class="${dark ? 'dark' : ''}" style="font-size:4.700pt">: ${html}</span></div>`;
   }).join('');
 
   return `<!doctype html>
@@ -171,8 +157,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .status i{display:flex;align-items:center;justify-content:center;width:2.400mm;height:2.400mm;border-radius:.4mm;background:#fff;color:${valid ? '#178a35' : '#b3362f'};font-style:normal;font-size:5.500pt}
 .portrait{left:2.200mm;top:21.800mm;width:19.500mm;height:24.500mm;object-fit:cover;border:.5mm solid #22a447;border-radius:2.500mm;background:#e8f1f7;z-index:2}
 .initials{display:flex;align-items:center;justify-content:center;font-size:17pt;font-weight:800;color:#0b3a9e}
-.name{left:23.500mm;top:19.600mm;width:37.500mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;line-height:4mm;height:4mm}
-.name.long{top:19.800mm;height:4.400mm;white-space:normal;line-height:2.200mm;overflow-wrap:anywhere}.name.long+.role{top:24.300mm}
+.name{left:23.500mm;top:19.600mm;width:39mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;line-height:4mm;height:4mm}
 .role{left:23.500mm;top:23.800mm;width:37.500mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:900;text-transform:uppercase;color:#0b3a9e;line-height:3mm;height:3mm}
 .rows{left:23.700mm;top:27mm;width:37.300mm}
 .row{display:flex;gap:1.300mm;height:4.150mm;align-items:center}
@@ -200,7 +185,7 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 .tr i{display:flex;justify-content:center;color:#0b3fa8}.tr i svg{width:2.350mm;height:2.350mm}
 .tr b{font-size:4.400pt;text-transform:uppercase;white-space:nowrap}
 .tr span{height:100%;display:flex;align-items:center;gap:.6mm;padding-left:.8mm;border-left:.15mm solid #b8ccec;font-weight:700;color:#137a2c;white-space:nowrap;overflow:hidden;line-height:1.05}
-.tr span.dark{color:#10151d}.tr span.wrap{white-space:normal;overflow-wrap:anywhere}
+.tr span.dark{color:#10151d}
 .state{display:inline-flex;align-items:center;justify-content:center;width:2.200mm;height:2.200mm;border-radius:.4mm;background:${valid ? '#178a35' : '#b3362f'};color:#fff;font-style:normal;font-size:4.500pt}
 .feature{left:2.800mm;width:21mm;display:flex;align-items:center;gap:1.200mm;color:#0b3a9e;font-size:5.200pt;font-weight:900;line-height:1.2;padding-bottom:1.500mm}
 .feature svg{flex:none;width:6.500mm;height:6.500mm}.feature em{font-style:normal;color:#178a35}
@@ -232,12 +217,12 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     <div class="title"><b>APEC-<em>LIT</em></b><strong>Association des promoteurs<br>d’eau conditionnée « Pure Water »<br>du Littoral</strong><u></u><span>CARTE OFFICIELLE DE MEMBRE</span></div>
     <div class="status"><i>${valid ? '✓' : '✕'}</i>${valid ? 'ACTIF' : 'NON ACTIF'}</div>
     ${portrait}
-    <div class="name${fullName.length > 24 ? ' long' : ''}" style="font-size:${nameFontSize}">${escapeHtml(fullName)}</div>
-    <div class="role" style="font-size:${roleFontSize}">${escapeHtml(role)}</div>
+    <div class="name" style="font-size:9.75pt">${escapeHtml(fullName)}</div>
+    <div class="role" style="font-size:6.30pt">${escapeHtml(role)}</div>
     <div class="rows">${rows}</div>
     <div class="qr"><img src="${qrUrl}" alt="QR code de vérification de l’adhésion"><img class="qr-logo" src="${logoUrl}" alt=""></div>
     ${WAVES}
-    <div class="number" style="font-size:${fitSize(member.membership_number, 5.200, 15)}">${escapeHtml(member.membership_number)}</div>
+    <div class="number" style="font-size:5.20pt">${escapeHtml(member.membership_number)}</div>
     <span class="frame"></span>
   </article>
   <article class="card back">
@@ -258,8 +243,8 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
 </main>
 <script>
 (function(){
-  function fit(el){
-    var min = 2.6, step = 0.15, guard = 80;
+  function fit(el, min){
+    var step = 0.15, guard = 80;
     var size = parseFloat(el.style.fontSize || getComputedStyle(el).fontSize);
     if (!size) return size;
     while (el.scrollWidth > el.clientWidth + 0.5 && size > min && guard-- > 0) {
@@ -268,28 +253,13 @@ export function buildCardDocument(member, qrUrl, photoUrl, logoUrl = '', assets 
     }
     return size;
   }
-  document.querySelectorAll('.row span').forEach(fit);
+  document.querySelectorAll('.row span').forEach(function(el){ fit(el, 4.6); });
   var nameEl = document.querySelector('.name');
   var roleEl = document.querySelector('.role');
-  var nameSize = nameEl ? fit(nameEl) : null;
-  var roleSize = roleEl ? fit(roleEl) : null;
-  // La fonction doit rester nettement plus petite que le nom, meme apres l'ajustement reel du navigateur.
-  if (nameEl && roleEl && roleSize > nameSize * 0.65) {
-    roleEl.style.fontSize = (nameSize * 0.65).toFixed(2) + 'pt';
-  }
-  // Les polices de secours (selon le navigateur/appareil) n'ont pas toutes les memes metriques
-  // qu'Arial : le bandeau "CARTE OFFICIELLE DE MEMBRE" peut donc rendre plus haut que prevu et
-  // coller au nom. On mesure sa position reelle au lieu de deviner une marge fixe en mm.
-  var titleEl = document.querySelector('.title');
-  var rowsEl = document.querySelector('.rows');
-  if (titleEl && nameEl) {
-    var margin = 9; // ~1.2mm dans l'espace zoome de la carte
-    var wantedTop = titleEl.offsetTop + titleEl.offsetHeight + margin;
-    var shift = wantedTop - nameEl.offsetTop;
-    nameEl.style.top = wantedTop + 'px';
-    if (roleEl) roleEl.style.top = (roleEl.offsetTop + shift) + 'px';
-    if (rowsEl) rowsEl.style.top = (rowsEl.offsetTop + shift) + 'px';
-  }
+  if (nameEl) fit(nameEl, 5.5);
+  if (roleEl) fit(roleEl, 4.3);
+  document.querySelectorAll('.number').forEach(function(el){ fit(el, 4.2); });
+  document.querySelectorAll('.tr span').forEach(function(el){ fit(el, 3.6); });
 })();
 </script>
 </body></html>`;
