@@ -2,6 +2,6 @@
 export const ASSOCIATION = {
   website: 'www.apec-lit.com',
   email: 'apeclittoral@gmail.com',
-  phone: '+229 01 97 53 01 58',
-  phoneLink: '+2290197530158',
+  phone: '0197530558',
+  phoneLink: '+2290197530558',
 };
